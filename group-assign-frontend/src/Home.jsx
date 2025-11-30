@@ -7,7 +7,7 @@ export default function Home() {
         <img src={projectLogo}/>
         <h2>Homepage</h2>
         <p><Link to="/login">Sign In</Link></p>
-        <p><Link to="/posts">Posts</Link></p>
+        <p><Link to="/posts">Post Hub</Link></p>
         </>
     )
 }

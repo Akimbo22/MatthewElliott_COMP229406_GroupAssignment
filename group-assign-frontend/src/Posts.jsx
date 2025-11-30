@@ -12,40 +12,89 @@ export default function Posts() {
 
     const [userMessage, setMessage] = useState("");
     const [error, setError] = useState("");
+    const [userID, setID] = useState("");
 
     async function handlePostFormSubmission(e) {
             e.preventDefault();
             setError(null);
+            const postDate = Date();
             try {
                 const res = await fetch(getFullURL("/posts"), {
                     method: "POST",
                     headers: {"Content-type": "application/json"},
-                    body: JSON.stringify({userMessage})
+                    body: JSON.stringify({userMessage, postDate})
                 })
     
                 if(! res.ok) {
                     throw new Error (await res.json() || "Cannot Create Post!")
                 }
     
-                const postMessage = await res.json();
+                
                 // Creating a post:
-                const newPost = document.createElement("p");
-                newPost.innerHTML = userMessage;
-                document.getElementById("postDiv").append(newPost);
+                const postTable = document.createElement("table");
+                const postTR = document.createElement("tr");
+                const newPost = document.createElement("td");
+                newPost.innerHTML = userMessage + "<br/>" + postDate + "<br/> Post ID: ";
+                postTR.append(newPost);
+                postTable.append(postTR);
+
+                document.getElementById("postDiv").append(postTable);
+
+                document.getElementById("test").append(res);
 
             }catch(error) {
                 setError(error.message || "Post Failed!")
             }
         }
+    
+    async function handleDeleteFormSubmission(e) {
+        e.preventDefault();
+            setError(null);
+        try{
+            const res = await fetch(getFullURL("/posts/" + userID), {
+                    method: "DELETE",
+                    headers: {"Content-type": "application/json"}
+                })
+    
+                if(! res.ok) {
+                    throw new Error (await res.json() || "Cannot Delete Post!")
+                }
+        }
+        catch(error){
+            setError(error.message || "Deletion Failed!")
+        }
+
+    }
+
+    async function handleEditFormSubmission(e) {
+        e.preventDefault();
+            setError(null);
+        const postDate = Date();
+        try{
+            const res = await fetch(getFullURL("/posts/" + userID), {
+                    method: "PUT",
+                    headers: {"Content-type": "application/json"},
+                    body: JSON.stringify({userMessage, postDate})
+                })
+    
+                if(! res.ok) {
+                    throw new Error (await res.json() || "Cannot Edit Post!")
+                }
+        }
+        catch{
+            setError(error.message || "Edit Failed!")
+        }
+
+    }
 
     return (
         <>
-        <h2>Posts</h2>
+        <h2>Post Hub</h2>
         <p><Link to="/">Home</Link></p>
 
         <br />
 
-            <form onSubmit={handlePostFormSubmission}>
+            <form id="createPost" onSubmit={handlePostFormSubmission}>
                 
                 <label>
                     What's Happening? <br />
@@ -55,15 +104,67 @@ export default function Posts() {
                     onChange={ (e) => setMessage(e.target.value)} />
                 </label>
                 <br />
+                <br />
 
                 <button type="submit">Make Post</button>
    
             </form>
             <br />
+            <br />
 
+            <form id="deletePost" onSubmit={handleDeleteFormSubmission}>
+
+                <lable>
+                    Post ID:
+                    <br />
+                    <input 
+                    required 
+                    value={userID} 
+                    onChange={ (e) => setID(e.target.value)} />
+                </lable>
+                <br />
+                <br />
+
+                <button type="submit">Delete Post</button>
+
+            </form>
+            <br />
+            <br />
+
+            <form id="deletePost" onSubmit={handleEditFormSubmission}>
+
+                <lable>
+                    Post ID:
+                    <br />
+                    <input 
+                    required 
+                    value={userID} 
+                    onChange={ (e) => setID(e.target.value)} />
+                </lable>
+                <br />
+
+                <lable>
+                    New Message:
+                    <br />
+                    <input 
+                    required 
+                    value={userMessage} 
+                    onChange={ (e) => setMessage(e.target.value)} />
+                </lable>
+
+                <br />
+                <br />
+
+                <button type="submit">Update Post</button>
+
+            </form>
+
+            <br />
             <div id="postDiv">
 
             </div>
+            
+            <p id="test"></p>
 
         </>
     )

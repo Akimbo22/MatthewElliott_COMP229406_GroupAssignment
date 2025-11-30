@@ -118,7 +118,7 @@ app.post("/posts", async (req, res) => {
       return res.status(400).json({ error: "You must add text before posting!" });
     }
     const post = await Posts.create({userMessage});
-    return res.json(post);
+    return res.json(post, post._id, Date().toString());
   } catch (error) {
     return res.status(500).json({ exp: toString(error) });
   }
