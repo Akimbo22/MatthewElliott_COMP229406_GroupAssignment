@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { authFetch, getFullURL } from "./auth"
 import { Link } from "react-router-dom";
+import projectLogo from './assets/comp229Logo.png'
 
 export default function Posts() {
     const [data, setData] = useState("");
@@ -40,8 +41,6 @@ export default function Posts() {
 
                 document.getElementById("postDiv").append(postTable);
 
-                document.getElementById("test").append(res);
-
             }catch(error) {
                 setError(error.message || "Post Failed!")
             }
@@ -59,6 +58,7 @@ export default function Posts() {
                 if(! res.ok) {
                     throw new Error (await res.json() || "Cannot Delete Post!")
                 }
+                alert("Message has been deleted!");
         }
         catch(error){
             setError(error.message || "Deletion Failed!")
@@ -80,6 +80,7 @@ export default function Posts() {
                 if(! res.ok) {
                     throw new Error (await res.json() || "Cannot Edit Post!")
                 }
+                alert("Message has been updated!");
         }
         catch{
             setError(error.message || "Edit Failed!")
@@ -89,6 +90,28 @@ export default function Posts() {
 
     return (
         <>
+        <nav className="nav">
+                    <ul>
+                        <li>
+                            <Link to="/"><img src={projectLogo} width="25%" /></Link>
+                        </li>
+                        <li>
+                            <p><Link to="/signup">Sign Up</Link></p>
+                        </li>
+                        <li>
+                            <p><Link to="/login">Sign In</Link></p>
+                        </li>
+                        <li>
+                            <p><Link to="/posts">Post Hub</Link></p>
+                        </li>
+                        <li>
+                            <p><Link to="/profile">My Profile</Link></p>
+                        </li>
+                        <li>
+                            <p><Link to="/signout">Sign Out</Link></p>
+                        </li>
+                    </ul>
+                </nav>
         <h2>Post Hub</h2>
         <p><Link to="/">Home</Link></p>
 
