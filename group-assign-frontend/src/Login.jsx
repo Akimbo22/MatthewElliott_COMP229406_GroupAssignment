@@ -59,8 +59,7 @@ export default function Login() {
                             </li>
                         </ul>
                     </nav>
-            <h2>Sign In:</h2>
-            <p><Link to="/">Home</Link></p>
+            <h1>Sign In:</h1>
             <form onSubmit={handleSigninFormSubmission}>
                 <label>
                     Email <br />
@@ -75,6 +74,7 @@ export default function Login() {
                     Password <br />
                     <input 
                     required 
+                    type="password"
                     value={password} 
                     onChange={ (e) => setPassword(e.target.value)} />
                 </label>

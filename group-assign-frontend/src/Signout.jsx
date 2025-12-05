@@ -44,8 +44,7 @@ export default function Signout() {
                             </li>
                         </ul>
                     </nav>
-            <h2>Sign Out:</h2>
-            <p><Link to="/">Home</Link></p>
+            <h1>Sign Out:</h1>
             <form onSubmit={handleSignoutFormSubmission}>
                 
 
