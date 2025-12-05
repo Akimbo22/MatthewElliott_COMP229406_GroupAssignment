@@ -35,7 +35,7 @@ export default function Posts() {
                 const postTable = document.createElement("table");
                 const postTR = document.createElement("tr");
                 const newPost = document.createElement("td");
-                newPost.innerHTML = userMessage + "<br/>" + postDate + "<br/> Post ID: ";
+                newPost.innerHTML = userMessage + "<br/>" + postDate;
                 postTR.append(newPost);
                 postTable.append(postTR);
 
@@ -112,8 +112,7 @@ export default function Posts() {
                         </li>
                     </ul>
                 </nav>
-        <h2>Post Hub</h2>
-        <p><Link to="/">Home</Link></p>
+        <h1>Post Hub</h1>
 
         <br />
 
@@ -137,14 +136,14 @@ export default function Posts() {
 
             <form id="deletePost" onSubmit={handleDeleteFormSubmission}>
 
-                <lable>
+                <label>
                     Post ID:
                     <br />
                     <input 
                     required 
                     value={userID} 
                     onChange={ (e) => setID(e.target.value)} />
-                </lable>
+                </label>
                 <br />
                 <br />
 
@@ -156,24 +155,24 @@ export default function Posts() {
 
             <form id="deletePost" onSubmit={handleEditFormSubmission}>
 
-                <lable>
+                <label>
                     Post ID:
                     <br />
                     <input 
                     required 
                     value={userID} 
                     onChange={ (e) => setID(e.target.value)} />
-                </lable>
+                </label>
                 <br />
 
-                <lable>
+                <label>
                     New Message:
                     <br />
                     <input 
                     required 
                     value={userMessage} 
                     onChange={ (e) => setMessage(e.target.value)} />
-                </lable>
+                </label>
 
                 <br />
                 <br />

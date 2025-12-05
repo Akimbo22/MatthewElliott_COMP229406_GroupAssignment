@@ -27,6 +27,11 @@ export default function Profile() {
             </ul>
         </nav>
         <h1>My Profile</h1>
+
+        <blockquote>Hello! If you are seeing this, then welcome to your account! 
+            To get started, you can make a new post in the <b>Post Hub</b>. To view all 
+            messages, visit the <b>Homepage!</b>
+        </blockquote>
         </>
     )
 }

@@ -110,4 +110,11 @@ table {
   padding: .5rem;
 }
 
+#allMessages {
+  padding-left: 39%;
+}
+
+#postDiv {
+  padding-left: 32%;
+}
 
